@@ -78,6 +78,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .card:active{background:var(--card2)}
 @media (hover:hover){.card:hover{background:var(--card2)}}
 .card.locked{opacity:.4;cursor:not-allowed}
+.namebox{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:6px 6px 6px 20px;border-radius:30px;background:var(--card)}
+.namebox input{flex:1;min-width:0;height:48px;border:0;background:none;color:var(--ink);font:500 17px var(--sans);outline:none}
+.namebox input::placeholder{color:var(--dim)}
+.namebox:focus-within{box-shadow:0 0 0 2px #fff}
+.namebox button{flex:none;width:48px;height:48px;border-radius:19px;background:#fff;color:#0E0E10;display:grid;place-items:center}
+.namebox button:disabled{background:#3a3a3f;color:var(--dim);cursor:default}
+.namebox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.skipname{display:block;margin:2px auto 12px;padding:6px 12px;font:400 14px var(--sans);color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 .act{display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:14px 16px 14px 14px;border-radius:30px;background:var(--card)}
 .act .ic{flex:none;width:54px;height:54px;border-radius:21px;background:#3a3a3f;display:grid;place-items:center}
 .act .ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -136,7 +144,7 @@ ul.tp b{flex:none;width:52px;font:500 12px var(--sans);letter-spacing:.1em;color
   <section class="screen" id="title">
     <div style="height:calc(var(--top-pad) + 70px)"></div>
     <div class="mid">
-      <p class="hello">Hello, Voice.</p>
+      <p class="hello" id="hello">Hello there.</p>
       <p class="big">Doran is waiting to hear from you.</p>
       <p class="sub">A story told in messages over thirty days. Keep him fed, choose well, and he might live to see the end.</p>
     </div>
@@ -195,6 +203,8 @@ function iconFor(v){
 }
 
 var S=null,token=0,wake=null;
+function nm(){return (S&&S.name)||'Voice'}
+function sub(t){return String(t).replace(/\{name\}/g,nm()).replace(/\bVoice\b/g,nm())}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function fresh(){return {node:'d1a',cur:0,phase:'play',stats:{courage:0,mercy:0,cunning:0,heart:0,health:10,prov:2},flags:{},log:[],choices:[],cp:null,cpNode:null,eaten:null,mealText:'',day:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -215,11 +225,11 @@ function items(node){
   if(node.stamp){var p=node.stamp.split(' · ');out.push({k:'stamp',t:node.stamp,day:parseInt((/DAY (\d+)/.exec(node.stamp)||[0,1])[1],10)})}
   if(node.night&&S.mealText)out.push({k:'sys',t:S.mealText});
   (node.say||[]).forEach(function(m){
-    if(typeof m==='string'){out.push({k:'doran',t:m});return}
+    if(typeof m==='string'){out.push({k:'doran',t:sub(m)});return}
     if(m.if&&!m.if(S))return;
-    if(m.sys)out.push({k:'sys',t:m.sys});
-    else if(m.w)out.push({k:m.w,t:m.t});
-    else out.push({k:'doran',t:m.t});
+    if(m.sys)out.push({k:'sys',t:sub(m.sys)});
+    else if(m.w)out.push({k:m.w,t:sub(m.t)});
+    else out.push({k:'doran',t:sub(m.t)});
   });
   return out;
 }
@@ -297,6 +307,7 @@ async function play(){
       if(it.k==='stamp'){S.day=it.day;hud()}
       renderEntry(it,false);save();
     }
+    if(node.input){S.phase='name';save();showNameInput(node);return}
     if(node.ask){S.phase='choose';save();showChoices(node);return}
     if(node.act){S.phase='wait';save();showWait(node);return}
     if(node.end){S.phase='end';save();showEndBtn();return}
@@ -304,6 +315,34 @@ async function play(){
     if(node.next){S.node=node.next;S.cur=0;save();continue}
     return;
   }
+}
+
+function cleanName(v){
+  v=String(v||'').replace(/[<>{}\[\]\\]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
+  return v?v.charAt(0).toUpperCase()+v.slice(1):'';
+}
+function showNameInput(node){
+  var o=node.input;tray.innerHTML='';
+  tray.appendChild(el('p','cap',o.prompt||'Your name'));
+  var f=el('form','namebox');f.setAttribute('autocomplete','off');
+  var i=el('input');i.type='text';i.maxLength=20;i.placeholder=o.placeholder||'Your name';i.setAttribute('aria-label',o.prompt||'Your name');
+  i.setAttribute('autocapitalize','words');i.setAttribute('autocorrect','off');i.setAttribute('spellcheck','false');i.setAttribute('enterkeyhint','send');
+  var b=el('button');b.type='submit';b.disabled=true;b.setAttribute('aria-label','Send');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+  i.addEventListener('input',function(){b.disabled=!cleanName(i.value)});
+  f.addEventListener('submit',function(e){e.preventDefault();var v=cleanName(i.value);if(v)giveName(v,v)});
+  f.appendChild(i);f.appendChild(b);tray.appendChild(f);
+  if(o.skip){var s=el('button','skipname',o.skip);s.type='button';s.addEventListener('click',function(){giveName('Voice',o.skip)});tray.appendChild(s)}
+  tray.appendChild(barNode('Doran is waiting for your name',false));
+  thread.scrollTo({top:thread.scrollHeight,behavior:'auto'});
+  setTimeout(function(){thread.scrollTo({top:thread.scrollHeight,behavior:'auto'});try{i.focus({preventScroll:true})}catch(e){}},reduce?0:350);
+}
+function giveName(name,said){
+  if(S.phase!=='name')return;
+  if(document.activeElement)document.activeElement.blur();
+  S.name=name;S.phase='play';
+  var e={k:'me',t:said};S.log.push(e);renderEntry(e,false);
+  S.node=N[S.node].next;S.cur=0;save();play();
 }
 
 function showChoices(node){
@@ -372,7 +411,7 @@ function showWait(node){
   var when=st.length?st[0].replace('DAY','Day')+' · '+(TIMES[st[1]]||''):'';
   if(CFG.realtime&&!S.wakeAt){
     S.wakeAt=nextClock(st[1]||'MORNING');save();
-    var f=(nx.say||[]).filter(function(m){return typeof m==='string'})[0]||'Doran has written to you.';
+    var f=sub((nx.say||[]).filter(function(m){return typeof m==='string'})[0]||'Doran has written to you.');
     notify(S.wakeAt,f);
   }
   var a=el('div','act');
@@ -400,7 +439,7 @@ function proceed(banner){
   clearInterval(waitTimer);
   var node=N[S.node],nx=N[node.next];
   if(banner){
-    var first=(nx.say||[]).filter(function(m){return typeof m==='string'})[0]||'…';
+    var first=sub((nx.say||[]).filter(function(m){return typeof m==='string'})[0]||'…');
     $('#bn-txt').textContent=first;$('#banner').classList.add('show');
     clearTimeout(bnT);bnT=setTimeout(function(){$('#banner').classList.remove('show')},2600);
   }
@@ -472,6 +511,7 @@ $('#sheet').addEventListener('click',function(e){if(e.target===this)this.hidden=
 var titleEl=$('#title'),cta=$('#cta');
 function buildCta(){
   cta.innerHTML='';
+  $('#hello').textContent=(S&&S.name&&S.name!=='Voice')?'Hello, '+S.name+'.':'Hello there.';
   var has=S&&S.log&&S.log.length>0;
   function card(ic,txt,fn){var b=el('button','card');b.type='button';b.appendChild(el('div','ic',ic));b.appendChild(el('div','tx',txt));b.addEventListener('click',fn);cta.appendChild(b)}
   if(has){card('→','Continue · Day '+dayOf(),resume);card('↻','Start over',newStory)}
@@ -487,7 +527,8 @@ function resume(){
   titleEl.hidden=true;
   if(thread.childElementCount===0)S.log.forEach(function(e){renderEntry(e,true)});
   hud();
-  if(S.phase==='choose')showChoices(N[S.node]);
+  if(S.phase==='name')showNameInput(N[S.node]);
+  else if(S.phase==='choose')showChoices(N[S.node]);
   else if(S.phase==='wait'){if(CFG.realtime&&S.wakeAt&&Date.now()>=S.wakeAt)proceed(false);else showWait(N[S.node])}
   else if(S.phase==='end')showEndBtn();
   else if(S.phase==='dead')showDead();

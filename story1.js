@@ -16,12 +16,23 @@ D('d1a',{cp:true,stamp:'DAY 1 · MORNING · Thistledown',say:[
   'I live in Thistledown. it is mostly goats and mud',
   'I was left at the well when I was a baby. an old man named Osric found me. bad knees, worse jokes',
   'we have two loaves put by for winter. he counts them every night like they might leave',
-  'I’m going to call you the Voice, if that’s alright'
- ],ask:[C('Hello, Doran. I can hear you.','d1a2')]});
+  'anyway. if anyone is there…'
+ ],ask:[C('Hello, Doran. I can hear you.','d1name')]});
+
+D('d1name',{say:[
+  'oh. it WORKS',
+  'sorry. I dropped the tablet. Osric is laughing at me from the doorway',
+  'okay. okay. I told you my whole life story and I don’t even know who I’m talking to',
+  'Osric says you should always get a name before you trust anyone. even a voice in the wax',
+  'so. what do I call you?'
+ ],input:{prompt:'Tell Doran your name',placeholder:'Your name',skip:'Just call me Voice'},next:'d1a2'});
 
 D('d1a2',{say:[
-  'oh. it WORKS',
-  'okay. so. the barley has to come in before the rain, and Osric’s back is bad',
+  '{name}',
+  '{name}. I like that. I scratched it into the corner of the tablet so I don’t forget',
+  'Osric says it sounds like someone who’s been places. he asked if you’re a ghost. I said probably not',
+  'okay {name}, you’re in this now. no backing out',
+  'so. the barley has to come in before the rain, and Osric’s back is bad',
   'but the traders are camped by the river and they pay in coin for fish',
   'what should I do today?'
  ],ask:[
