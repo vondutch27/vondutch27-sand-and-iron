@@ -1,0 +1,155 @@
+/* Days 1-6: Thistledown, the Ash Road, the House of Vorn */
+(function(){
+var pell=function(s){return s.flags.pell==='ally'};
+
+D('death_starve',{say:['…','I can’t feel my hands anymore','I’m sorry, Voice. there was nothing left to eat'],death:{t:'Doran starved.'}});
+D('death_wounds',{say:['…','it hurts less now','I can hear you. keep talking'],death:{t:'Doran died of his wounds.'}});
+
+/* ---------- DAY 1 ---------- */
+D('d1a',{cp:true,stamp:'DAY 1 · MORNING · Thistledown',say:[
+  Y('A message has found you. The wax is old, the writing hurried.'),
+  'hello?',
+  'is this working',
+  'Osric says if you scratch words into wax and say them out loud, something listens',
+  'so. hello. my name is Doran',
+  'I’m fifteen, I think. nobody wrote the day down',
+  'I live in Thistledown. it is mostly goats and mud',
+  'I was left at the well when I was a baby. an old man named Osric found me. bad knees, worse jokes',
+  'we have two loaves put by for winter. he counts them every night like they might leave',
+  'I’m going to call you the Voice, if that’s alright'
+ ],ask:[C('Hello, Doran. I can hear you.','d1a2')]});
+
+D('d1a2',{say:[
+  'oh. it WORKS',
+  'okay. so. the barley has to come in before the rain, and Osric’s back is bad',
+  'but the traders are camped by the river and they pay in coin for fish',
+  'what should I do today?'
+ ],ask:[
+  C('Help Osric bring in the barley.','d1_harvest',{fx:{prov:1},set:{day1:'harvest'},tag:'Brought in the harvest with Osric'}),
+  C('Fish the river for the traders.','d1_fish',{fx:{prov:2},set:{day1:'fish'},tag:'Fished the river alone',hint:'More food, but far from home'}),
+  C('Forage in the woods.','d1_forage',{fx:{prov:1,cunning:1},set:{day1:'forage'},tag:'Foraged in the woods'})
+ ]});
+D('d1_harvest',{say:['good. Osric will be happy','he hums when he’s happy. it sounds like a goat with a cold','I’ll write when the sun gets low'],act:{v:'cutting barley with Osric'},next:'d1e'});
+D('d1_fish',{say:['fine. the river it is','he says don’t go past the willows. so naturally I’m going past the willows'],act:{v:'fishing at the river'},next:'d1e'});
+D('d1_forage',{say:['berries and mushrooms. I’ll try not to eat the wrong one','Osric says one mushroom looks like a pie and kills you in a day'],act:{v:'foraging in the woods'},next:'d1e'});
+
+D('d1e',{stamp:'DAY 1 · EVENING · Thistledown',say:[
+  'Voice',
+  'horses',
+  'too many for Thistledown',
+  F(function(s){return s.flags.day1==='fish'},'I can see the smoke from the river. it’s coming from our side of the hill'),
+  F(function(s){return s.flags.day1!=='fish'},'Osric has gone completely still. he is never still'),
+  'he pulled the old amulet out of a hole in the floor and put it in my hand. bronze, shaped like a tiny sword',
+  'he says “slavers” like it tastes bad. three wagons, torches, men on horses',
+  'he says go. he says NOW',
+  'what do I do?'
+ ],ask:[
+  C('Run. Live.','d1_run',{fx:{cunning:1},set:{osric:'left'},tag:'Ran from the raid'}),
+  C('Stand beside Osric.','d1_stand',{fx:{courage:2,health:-2},set:{osric:'stood'},tag:'Stood beside Osric',hint:'You will be hurt'}),
+  C('Hide, then strike.','d1_amb',{fx:{cunning:1,courage:1,health:-1},set:{osric:'amb'},tag:'Set an ambush for the slavers'})
+ ]});
+D('d1_run',{say:['I ran. out the back, through the barley, into the dry well','I could hear everything','Osric’s voice, calm like he was selling cheese: “No boy here. Just an old man and a lot of goats.”','then a goat bleated above me and a soldier looked down the well','I climbed out like an obedient fish. Osric saw me and closed his eyes','I think I ruined his lie','they put iron on my wrists'],next:'d1n'});
+D('d1_stand',{say:['I stood','Osric put a hand on my shoulder. “Feet apart, boy. The sand takes the ones who plant them.” I don’t know what that means','he dropped the first one with a hoe. an old man. then four more came','they beat him until he stopped getting up. he whispered, “Live.”','I took a club in the ribs for my trouble. I’m bleeding a little but I can walk','they put iron on my wrists'],next:'d1n'});
+D('d1_amb',{say:['barley sacks. I stayed under them like a mouse','when the first soldier came into the barn alone I hit him behind the knee with a mallet. he went down honking like a goose','I took his knife. then a club found my back','I woke in a cart. Osric wasn’t in it. they said he was too old to be worth the straw','he was standing at the road as we left. he raised one hand. blessing or goodbye. maybe both'],next:'d1n'});
+D('d1n',{stamp:'DAY 1 · NIGHT · The Ash Road',night:true,say:[
+  'they put eleven of us in a wagon. there is one bucket. I won’t describe the bucket',
+  'the guard says this is the Ash Road because everything ends up at the end of it',
+  'I hid the amulet in my cheek. I have to sleep sitting up'
+ ],act:{v:'asleep in the wagon'},next:'d2a'});
+
+/* ---------- DAY 2 ---------- */
+D('d2a',{cp:true,stamp:'DAY 2 · MORNING · The Ash Road',say:[
+  'Voice? you there?',
+  'good. the wagon smells like wet dog and fear',
+  'next to me is a boy with a chipped tooth and a huge grin. Pell. he’s from somewhere with mountains and he will not stop talking',
+  'Pell says we’re going to a ludus. a gladiator school. a place where they teach you to fight for crowds',
+  'the guard just dropped one heel of bread through the bars. one. for the two of us',
+  'Pell is looking at it. I’m looking at it. he’s pretending he isn’t'
+ ],ask:[
+  C('Split it with Pell.','d2_share',{fx:{mercy:1,health:-0},set:{pell:'ally'},tag:'Shared bread with Pell',hint:'A friend may matter later'}),
+  C('Eat it. Survive first.','d2_keep',{fx:{prov:1,mercy:-1},set:{pell:'rival'},tag:'Kept the bread for himself'}),
+  C('Trade it to the guard for answers.','d2_trade',{fx:{cunning:2},set:{pell:'none'},tag:'Traded bread for information'})
+ ]});
+D('d2_share',{say:['he stared at me like I’d handed him a goat. “You are an idiot,” he said, and ate his half in one bite','then he gave me back a quarter. I no longer understand fractions','he says in a ludus one friend is worth three swords'],act:{v:'riding in the wagon'},next:'d2n'});
+D('d2_keep',{say:['it was delicious and I hate myself','Pell pretended not to care. his stomach did not','I tell myself that’s how it is now. you eat, you live'],act:{v:'riding in the wagon'},next:'d2n'});
+D('d2_trade',{say:['I held it up like a coin. the guard laughed. “Smart pup.”','he said the school belongs to a man named Vorn who buys boys the way other men buy horses','he said the first fight is everything. win it and you eat for a year','Pell is staring at me. I think he hates me and wants to be me, both'],act:{v:'riding in the wagon'},next:'d2n'});
+D('d2n',{stamp:'DAY 2 · NIGHT · The Ash Road',night:true,fxOnEnter:{prov:1},say:['they stopped at a ford and let us drink from the river like cattle','the guards eat roast hare. we get the smell','I keep my head down. I’m counting stars. Osric taught me their names'],act:{v:'asleep in the wagon'},next:'d3a'});
+
+/* ---------- DAY 3 ---------- */
+D('d3a',{cp:true,stamp:'DAY 3 · MORNING · The Ash Road',say:[
+  'Voice, the river is deep here and the guards are lazy with the chain',
+  'there’s a woman in our wagon, Teasel, with a fever. she hasn’t eaten in two days',
+  'I have a heel of crust hidden in my sleeve. it’s all I have',
+  F(pell,'Pell is whispering that we could slip the chain at the ford and go for the reeds'),
+  F(function(s){return !pell(s)},'one of the guards keeps looking at the loose chain and then at me'),
+  'what do I do?'
+ ],ask:[
+  C('Slip the chain at the ford.',G(function(s){return s.stats.cunning>=2},'d3_slip','d3_shot'),{tag:'Tried to escape at the ford',hint:'Needs a steady hand'}),
+  C('Give Teasel your crust.','d3_help',{fx:{prov:-1,mercy:2},set:{teasel:'helped'},tag:'Fed the sick woman'}),
+  C('Keep quiet. Keep your food.','d3_quiet',{fx:{prov:0,cunning:1,mercy:-1},set:{teasel:'ignored'},tag:'Kept his head down'})
+ ]});
+D('d3_slip',{say:['I worked the pin loose with the amulet’s edge. it came free with a click that sounded like a gunshot','nobody turned','we slid into the reeds. cold water up to my chin','a patrol horn. dogs. I got out on the far bank with nothing but my skin','I walked all day. found a field of turnips and ate three raw. I’m free and I’m terrified'],act:{v:'walking through the wet woods'},next:'d3_free'});
+D('d3_free',{say:['I tried to find the road home','I found a road. it was the wrong one. a patrol found me at dusk, sitting in the ditch eating turnips','“Little rat,” the sergeant said, almost kindly. “That’s the third one this month.”','they chained me again. but I ate well for a day. I’m 1 turnip richer'],act:{v:'chained in the wagon'},next:'d3n_fix'});
+D('d3n_fix',{stamp:'DAY 3 · NIGHT · The Ash Road',night:true,fxOnEnter:{prov:1},say:['they gave me a lash for the trouble. only one','I think they’re saving the rest for the ludus'],act:{v:'asleep in the wagon'},next:'d4a'});
+D('d3_shot',{say:['the pin stuck. I pulled harder','the chain rang. the whole wagon heard it','an arrow found my shoulder before I felt anything at all','I’m on the ground. the sky is very blue','Osric would have called me a fool. I think he would have been right'],death:{t:'Doran was shot while trying to escape.'}});
+D('d3_help',{say:['I put the crust in her hand and closed her fingers around it. she cried a little. she’s older than Osric','a guard saw. he laughed. “You’re wasting it, boy.” but he tossed me half an apple','Teasel pressed something into my hand, a little carved bead. “For luck,” she said'],act:{v:'riding in the wagon'},next:'d3n'});
+D('d3_quiet',{say:['I looked at my feet. Teasel looked at me','I’m not proud of it. I’m just hungry','she didn’t say anything. that was worse'],act:{v:'riding in the wagon'},next:'d3n'});
+D('d3n',{stamp:'DAY 3 · NIGHT · The Ash Road',night:true,fxOnEnter:{prov:1},say:['the wagon rocks and rocks','Teasel is breathing. I listen to it so I don’t hear my stomach'],act:{v:'asleep in the wagon'},next:'d4a'});
+
+/* ---------- DAY 4 ---------- */
+D('d4a',{cp:true,stamp:'DAY 4 · MORNING · The House of Vorn',say:[
+  'we’re here',
+  'the walls look like a row of teeth. there’s a sand yard in the middle with a drain in the centre of it. I’m not going to ask what the drain is for',
+  'a man with rings on every finger walked down the line and looked in our mouths like we were horses. that’s Vorn',
+  '“You were free. Now you are an investment. Fight well and I will be kind. Fight badly and I will be efficient.”',
+  'they shaved our heads and gave me a number. 31',
+  'not Doran. 31',
+  'a guard kicked me. I looked up. what do I do?'
+ ],ask:[
+  C('Bow your head. Stay small.','d4_bow',{fx:{cunning:1},tag:'Kept his head down in the ludus'}),
+  C('Look Vorn in the eye.','d4_eye',{fx:{courage:2,health:-1},tag:'Stared Vorn down',hint:'It will cost you'}),
+  C('Ask about food.','d4_food',{fx:{prov:1,heart:0},tag:'Asked for food on day one'})
+ ]});
+D('d4_bow',{say:['I looked at the floor. a pair of boots stopped, then moved on','sometimes the best thing a mouse can do is be a very small mouse','they put me on the scrubbing crew. blood out of sand. I’ll write when I’ve found out how much blood there is'],act:{v:'scrubbing the barracks floor'},next:'d4n'});
+D('d4_eye',{say:['I looked at him. he looked at me. his ringed hand moved','the guard hit me across the face. I stayed up','Vorn smiled. “That one has teeth. Put him on the stone line.”','my jaw is swelling and I feel strangely alive'],act:{v:'hauling stone in the yard'},next:'d4n'});
+D('d4_food',{say:['“Food?” said Vorn. he looked at the guards. they laughed','“Fed boys are slow boys. But a dead boy is waste.” he threw me a crust','Pell laughed so hard he cried. I’m beginning to like his laugh'],act:{v:'scrubbing the barracks floor'},next:'d4n'});
+D('d4n',{stamp:'DAY 4 · NIGHT · The House of Vorn',night:true,fxOnEnter:{prov:1},say:['the cells are stone, six to a room','the bed is straw. the straw has residents','Pell says there will be training tomorrow. I want to know what happens to the ones who are bad at it'],act:{v:'asleep in the cell'},next:'d5a'});
+
+/* ---------- DAY 5 ---------- */
+D('d5a',{cp:true,stamp:'DAY 5 · MORNING · The Sand Yard',say:[
+  'a bell and a bucket of cold water. that’s how mornings start here',
+  'the trainer is called Hask. he looks like a statue someone left out in the rain',
+  'he stopped in front of me. “Stance.” I stood. he kicked my front foot out from under me. I got up. he did it again',
+  'on the fourth time I stayed up. he said, “Feet apart. The sand takes the ones who plant them.”',
+  'Voice. that is EXACTLY what Osric said',
+  'I asked how he knew it. “I trained a man who said it every day. stubborn old goat. he left the sand fifteen years ago.”',
+  'I think Hask was talking about Osric. I don’t know what to do with that',
+  'weapons. every man picks one and the arena picks the rest'
+ ],ask:[
+  C('Sword and shield.','d5_sword',{fx:{courage:1},set:{weapon:'sword'},tag:'Chose sword and shield'}),
+  C('Net and trident.','d5_net',{fx:{cunning:1},set:{weapon:'net'},tag:'Chose net and trident'}),
+  C('Twin knives.','d5_knife',{fx:{courage:1,cunning:1,health:-1},set:{weapon:'knives'},tag:'Chose twin knives',hint:'Fast, but dangerous to learn'})
+ ]});
+D('d5_sword',{say:['the shield weighs as much as a small goat. I like it. nothing can reach me behind it except everything'],act:{v:'drilling with a wooden sword'},next:'d5n'});
+D('d5_net',{say:['the net is heavier than it looks and the trident is lighter than it should be. Hask says that’s the whole trick'],act:{v:'drilling with a net and trident'},next:'d5n'});
+D('d5_knife',{say:['the knives fit my hands like they were made for them. Hask said that’s a bad sign. he said it kindly'],act:{v:'drilling with the knives'},next:'d5n'});
+D('d5n',{stamp:'DAY 5 · NIGHT · The House of Vorn',night:true,fxOnEnter:{prov:1},say:['everything hurts. even the parts I didn’t know I had','Hask gave us a ladle of gruel each. I counted the lumps','Pell fell asleep mid-sentence. it’s the quietest he’s been'],act:{v:'asleep in the cell'},next:'d6a'});
+
+/* ---------- DAY 6 ---------- */
+D('d6a',{cp:true,stamp:'DAY 6 · MORNING · The Sand Yard',say:[
+  'the champion of the ludus found me at dawn',
+  'his name’s Borga. everyone calls him the Bull. the neck, the nose ring, the knuckles',
+  'he reached into my cheek and pulled out Osric’s amulet. held it up to the sun. “Bronze sword. Cute. A gift from your mother?”',
+  'he says I can have it back when I can take it from him. he’s a head taller than me',
+  F(pell,'Pell stepped out from behind a barrel and then right back behind it. this is progress'),
+  'what do I do?'
+ ],ask:[
+  C('Take it back. Now.','d6_defy',{fx:{courage:2,health:-3},set:{borga:'enemy'},tag:'Defied Borga',hint:'He is much stronger'}),
+  C('Let it go. Wait.','d6_bow',{fx:{cunning:1},set:{borga:'rival'},tag:'Let Borga keep the amulet'}),
+  C('Offer him a deal.','d6_deal',{fx:{cunning:1,courage:1,prov:-1},set:{borga:'deal'},tag:'Struck a deal with Borga',hint:'Costs a share of your food'})
+ ]});
+D('d6_defy',{say:['I grabbed his wrist. I don’t know why. my arm just did it','he threw me into the water trough. then he held my head under it','Hask appeared in the doorway and everything stopped. “Save it for the sand.”','Borga hung the amulet around his own neck. I’ve never wanted anything so much in my life'],act:{v:'recovering in the infirmary'},next:'d6n'});
+D('d6_bow',{say:['I let him. it felt like swallowing a stone','he laughed and tossed it from hand to hand. I watched his feet. he favours his left knee. Osric taught me to watch the feet','nobody noticed me watching. that’s the point of watching'],act:{v:'drilling in the yard'},next:'d6n'});
+D('d6_deal',{say:['“You’re strong,” I said. “I look scared. Then you give it back after the games.”','he looked at me a long time. then laughed so loud the whole yard turned','“Little rat. Fine. I’ll see you on the sand.” he shook my hand. it felt like being picked up and put down','I gave him half my supper to seal it. he ate it in two bites'],act:{v:'drilling in the yard'},next:'d6n'});
+D('d6n',{stamp:'DAY 6 · NIGHT · The House of Vorn',night:true,fxOnEnter:{prov:1},say:['Hask says the first games are in three weeks','he says in three weeks half of us won’t be here','I’m going to learn everything I can'],act:{v:'asleep in the cell'},next:'d7a'});
+})();
