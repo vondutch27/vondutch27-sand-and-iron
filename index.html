@@ -41,7 +41,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .rbtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rbtn .bd{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--blue);font:600 12px/20px var(--sans);text-align:center}
 .rbtn .bd.low{background:var(--red)}
-.daylab{flex:1;text-align:center;font:500 13px var(--sans);letter-spacing:.04em;color:var(--dim)}
+.daylab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:23px;font:500 13px var(--sans);letter-spacing:.04em;color:var(--dim);white-space:nowrap}
+.daylab svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.daylab:hover{color:#fff}}
+.itm{align-self:flex-start;display:flex;align-items:center;gap:10px;margin:4px 0 18px;padding:7px 14px 7px 7px;border-radius:22px;background:var(--card);font:500 14px/1.2 var(--sans);color:#e9e9ee}
+.itm .ii{flex:none;width:30px;height:30px;border-radius:11px;background:var(--blue);display:grid;place-items:center}
+.itm.lose{color:var(--dim)}.itm.lose .ii{background:#3a3a3f}
+.itm small{display:block;font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.ii svg,.pk .ii svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card .tx small.uses{color:#8fb0ff}
+.pk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pk .ii{flex:none;width:40px;height:40px;border-radius:14px;background:#2a2a2e;display:grid;place-items:center}
+.pk b{display:block;font:500 15px var(--sans)}
+.pk span{display:block;margin-top:3px;font:400 13px/1.4 var(--sans);color:var(--dim)}
+.pk em{font:500 10.5px var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+.cpl{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
+.cpl b{display:block;font:500 15px var(--sans)}
+.cpl span{display:block;margin-top:2px;font:400 13px var(--sans);color:var(--dim)}
+.cpl i{margin-left:auto;font:500 13px var(--sans);font-style:normal;color:#8fb0ff;flex:none}
+.cpl.cur i{color:var(--dim)}
+.cpl:disabled{cursor:default}
+.confirm{margin:14px 0 0;padding:16px;border-radius:22px;background:#202024}
+.confirm p{margin:0 0 12px;font:400 14.5px/1.45 var(--sans);color:#d6d6dc}
+.confirm .btns{display:flex;gap:10px}
+.confirm button{flex:1;padding:12px;border-radius:18px;background:var(--card2);font:500 14px var(--sans)}
+.confirm button.go{background:#fff;color:#0E0E10}
 
 /* Thread */
 .thread{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 20px;display:flex;flex-direction:column;min-height:0;
@@ -134,18 +158,19 @@ ul.tp b{flex:none;width:52px;font:500 12px var(--sans);letter-spacing:.1em;color
 <div class="stage"><div class="phone" id="phone">
   <header class="top">
     <button class="rbtn" id="back" type="button" aria-label="Back to title"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-    <div class="daylab" id="daylab">Day 1 of 30</div>
+    <button class="daylab" id="daylab" type="button" aria-label="Checkpoints"><span id="daytxt">Day 1 of 30</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+    <button class="rbtn" id="bbag" type="button" aria-label="Henry’s pack"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="nbag">0</span></button>
     <button class="rbtn" id="bprov" type="button" aria-label="Provisions"><svg viewBox="0 0 24 24"><path d="M12 21V9M12 9c-2.4-.8-3.6-2.8-3.6-5 2.4.8 3.6 2.8 3.6 5zM12 9c2.4-.8 3.6-2.8 3.6-5-2.4.8-3.6 2.8-3.6 5zM12 15c-2.4-.8-3.6-2.8-3.6-5M12 15c2.4-.8 3.6-2.8 3.6-5"/></svg><span class="bd" id="nprov">2</span></button>
     <button class="rbtn" id="bhp" type="button" aria-label="Health"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="bd" id="nhp">10</span></button>
   </header>
-  <main class="thread" id="thread" aria-live="polite" aria-label="Messages from Doran"></main>
+  <main class="thread" id="thread" aria-live="polite" aria-label="Messages from Henry"></main>
   <section class="tray" id="tray"></section>
 
   <section class="screen" id="title">
     <div style="height:calc(var(--top-pad) + 70px)"></div>
     <div class="mid">
       <p class="hello" id="hello">Hello there.</p>
-      <p class="big">Doran is waiting to hear from you.</p>
+      <p class="big">Henry is waiting to hear from you.</p>
       <p class="sub">A story told in messages over thirty days. Keep him fed, choose well, and he might live to see the end.</p>
     </div>
     <div class="tray" id="cta"></div>
@@ -158,7 +183,7 @@ ul.tp b{flex:none;width:52px;font:500 12px var(--sans);letter-spacing:.1em;color
   </section>
 
   <div class="sheet" id="sheet" hidden><div class="in" id="sheetin"></div></div>
-  <div class="banner" id="banner" role="status"><div class="orb"></div><div><b id="bn-who">DORAN</b><span id="bn-txt"></span></div></div>
+  <div class="banner" id="banner" role="status"><div class="orb"></div><div><b id="bn-who">HENRY</b><span id="bn-txt"></span></div></div>
 </div></div>
 
 <script>
@@ -171,8 +196,12 @@ window.A=function(t){return {w:'anwen',t:t}};
 window.C=function(t,to,o){o=o||{};o.t=t;o.to=to;return o};
 window.G=function(test,a,b){return function(s){return test(s)?a:b}};
 window.ACT=function(v){return {v:v}};
+window.GET=function(id,c){return {get:id,if:c}};
+window.LOSE=function(id,c){return {lose:id,if:c}};
+window.HAS=function(id){return function(s){return !!(s.inv&&s.inv.indexOf(id)>=0)}};
 </script>
 <script src="config.js"></script>
+<script src="items.js"></script>
 <script src="story1.js"></script>
 <script src="story2.js"></script>
 <script src="story3.js"></script>
@@ -183,7 +212,7 @@ window.ACT=function(v){return {v:v}};
 "use strict";
 var $=function(s){return document.querySelector(s)};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var KEY='sand-and-iron-v2',N=window.N,TOTAL=30;
+var KEY='sand-and-iron-v3',N=window.N,TOTAL=30;
 var STATS=[['courage','Courage'],['mercy','Mercy'],['cunning','Cunning'],['heart','Heart']];
 var NAMES={prov:'provisions',courage:'Courage',mercy:'Mercy',cunning:'Cunning',heart:'Heart',health:'Health'};
 var TIMES={MORNING:'6:30 AM',MIDDAY:'12:30 PM',EVENING:'6:30 PM',NIGHT:'9:30 PM'};
@@ -194,6 +223,18 @@ var ICON={
   walk:'<path d="M4 18h16M7 18l3-8 3 4 2-3 3 7"/>',
   clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
 };
+var IICON={
+  weapon:'<path d="M14.5 4H20v5.5L9 20.5 3.5 15z"/><path d="M6 13l5 5M4 20l2-2"/>',
+  tool:'<path d="M14 6a4 4 0 0 0 4.9 4.9L20 12l-8 8-4-4 8-8z"/><path d="M4 20l4-4"/>',
+  keepsake:'<path d="M12 3l3 5-3 13-3-13z"/><path d="M6 8h12"/>',
+  map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  food:ICON.wheat,
+  token:'<circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/>',
+  disguise:'<path d="M5 20c0-6 3-10 7-10s7 4 7 10"/><path d="M8 10a4 4 0 0 1 8 0"/>'
+};
+function iSvg(id){var it=window.ITEMS[id]||{k:'token'};return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(IICON[it.k]||IICON.token)+'</svg>'}
+function iName(id){return (window.ITEMS[id]||{n:id}).n}
+function has(id){return S.inv.indexOf(id)>=0}
 function iconFor(v){
   if(/sleep|rest|recover|heal/i.test(v))return ICON.sleep;
   if(/harvest|field|garden|forag|reap|cook|bak/i.test(v))return ICON.wheat;
@@ -206,9 +247,9 @@ var S=null,token=0,wake=null;
 function nm(){return (S&&S.name)||'Voice'}
 function sub(t){return String(t).replace(/\{name\}/g,nm()).replace(/\bVoice\b/g,nm())}
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function fresh(){return {node:'d1a',cur:0,phase:'play',stats:{courage:0,mercy:0,cunning:0,heart:0,health:10,prov:2},flags:{},log:[],choices:[],cp:null,cpNode:null,eaten:null,mealText:'',day:1}}
+function fresh(){return {node:'d1a',cur:0,phase:'play',stats:{courage:0,mercy:0,cunning:0,heart:0,health:10,prov:2},flags:{},inv:[],cps:[],log:[],choices:[],eaten:null,mealText:'',day:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{var r=localStorage.getItem(KEY);if(!r)return null;var o=JSON.parse(r);if(o&&o.node&&N[o.node]&&o.log)return o}catch(e){}return null}
+function load(){try{var r=localStorage.getItem(KEY);if(!r)return null;var o=JSON.parse(r);if(o&&o.node&&N[o.node]&&o.log){o.inv=o.inv||[];o.cps=o.cps||[];return o}}catch(e){}return null}
 function pause(ms){return new Promise(function(r){
   if(reduce){setTimeout(r,120);return}
   wake=r;setTimeout(function(){if(wake===r){wake=null;r()}},ms)})}
@@ -227,6 +268,8 @@ function items(node){
   (node.say||[]).forEach(function(m){
     if(typeof m==='string'){out.push({k:'doran',t:sub(m)});return}
     if(m.if&&!m.if(S))return;
+    if(m.get){out.push({k:'get',id:m.get});return}
+    if(m.lose){out.push({k:'lose',id:m.lose});return}
     if(m.sys)out.push({k:'sys',t:sub(m.sys)});
     else if(m.w)out.push({k:m.w,t:sub(m.t)});
     else out.push({k:'doran',t:sub(m.t)});
@@ -245,6 +288,11 @@ function renderEntry(e,instant){
   if(e.k==='stamp'){n=el('div','stamp',e.t)}
   else if(e.k==='sys'){n=el('div','sysl e'+pre,e.t)}
   else if(e.k==='me'){n=el('div','reply e'+pre,e.t)}
+  else if(e.k==='get'||e.k==='lose'){
+    n=el('div','itm e'+pre+(e.k==='lose'?' lose':''));
+    var ii=el('div','ii');ii.innerHTML=iSvg(e.id);n.appendChild(ii);
+    var tx=el('div');tx.appendChild(el('small','',e.k==='get'?'Added to pack':'Gone from pack'));tx.appendChild(document.createTextNode(iName(e.id)));n.appendChild(tx);
+  }
   else{
     n=el('p','msg e'+pre);
     if(e.k==='anwen'){n.appendChild(el('span','who','Anwen'))}
@@ -262,7 +310,7 @@ var typingEl=null;
 function setTyping(on,who){
   if(typingEl){typingEl.remove();typingEl=null}
   if(on){typingEl=el('div','dots');typingEl.appendChild(el('i'));typingEl.appendChild(el('i'));typingEl.appendChild(el('i'));thread.appendChild(typingEl);
-    thread.scrollTo({top:thread.scrollHeight,behavior:'smooth'});showBar((who==='anwen'?'Anwen':'Doran')+' is writing. Tap the story to read faster.',true)}
+    thread.scrollTo({top:thread.scrollHeight,behavior:'smooth'});showBar((who==='anwen'?'Anwen':'Henry')+' is writing. Tap the story to read faster.',true)}
 }
 function showBar(txt,live){
   tray.innerHTML='';var b=el('div','bar');b.appendChild(el('div','orb'+(live?' live':'')));b.appendChild(el('span','',txt));tray.appendChild(b);
@@ -273,11 +321,12 @@ function hud(){
   var p=S.stats.prov,h=Math.max(0,S.stats.health);
   $('#nprov').textContent=p;$('#nprov').classList.toggle('low',p<=1);
   $('#nhp').textContent=h;$('#nhp').classList.toggle('low',h<=4);
-  $('#daylab').textContent='Day '+dayOf()+' of '+TOTAL;
+  $('#daytxt').textContent='Day '+dayOf()+' of '+TOTAL;
+  $('#nbag').textContent=S.inv.length;
 }
 function eat(){
   var st=S.stats;
-  if(st.prov>0){st.prov--;S.lastMeal='ate';st.health=Math.min(10,st.health+1);S.mealText='Doran eats one provision. '+st.prov+' left.'}
+  if(st.prov>0){st.prov--;S.lastMeal='ate';st.health=Math.min(10,st.health+1);S.mealText='Henry eats one provision. '+st.prov+' left.'}
   else{S.lastMeal='hungry';st.health-=2;S.mealText='Nothing to eat tonight. Health −2.'}
   hud();
 }
@@ -287,7 +336,8 @@ async function play(){
   while(true){
     var node=N[S.node];
     if(S.cur===0){
-      if(node.cp&&S.cpNode!==S.node){S.cp={node:S.node,stats:clone(S.stats),flags:clone(S.flags),choices:clone(S.choices),logLen:S.log.length};S.cpNode=S.node}
+      var lc=S.cps[S.cps.length-1];
+      if(node.cp&&(!lc||lc.node!==S.node)){S.cps.push({node:S.node,stamp:node.stamp||'',stats:clone(S.stats),flags:clone(S.flags),choices:clone(S.choices),inv:clone(S.inv),logLen:S.log.length,day:S.day||1})}
       if(node.fxOnEnter&&S.entered!==S.node){
         S.entered=S.node;var fe=node.fxOnEnter;
         Object.keys(fe).forEach(function(k){var v=(S.stats[k]||0)+fe[k];if(k==='health')v=Math.min(10,v);if(k==='prov')v=Math.max(0,v);S.stats[k]=v});
@@ -303,6 +353,13 @@ async function play(){
       if(it.k==='doran'||it.k==='anwen'){setTyping(true,it.k);await pause(delayFor(it.t));if(my!==token)return;setTyping(false)}
       else if(it.k==='sys'){showBar('…',true);await pause(900);if(my!==token)return}
       else if(it.k==='stamp'){showBar('…',true);await pause(700);if(my!==token)return}
+      else if(it.k==='get'||it.k==='lose'){
+        var had=has(it.id);
+        if((it.k==='get'&&had)||(it.k==='lose'&&!had)){S.cur++;save();continue}
+        showBar('…',true);await pause(800);if(my!==token)return;
+        if(it.k==='get')S.inv.push(it.id);else S.inv.splice(S.inv.indexOf(it.id),1);
+        hud();
+      }
       S.log.push(it);S.cur++;
       if(it.k==='stamp'){S.day=it.day;hud()}
       renderEntry(it,false);save();
@@ -333,7 +390,7 @@ function showNameInput(node){
   f.addEventListener('submit',function(e){e.preventDefault();var v=cleanName(i.value);if(v)giveName(v,v)});
   f.appendChild(i);f.appendChild(b);tray.appendChild(f);
   if(o.skip){var s=el('button','skipname',o.skip);s.type='button';s.addEventListener('click',function(){giveName('Voice',o.skip)});tray.appendChild(s)}
-  tray.appendChild(barNode('Doran is waiting for your name',false));
+  tray.appendChild(barNode('Henry is waiting for your name',false));
   thread.scrollTo({top:thread.scrollHeight,behavior:'auto'});
   setTimeout(function(){thread.scrollTo({top:thread.scrollHeight,behavior:'auto'});try{i.focus({preventScroll:true})}catch(e){}},reduce?0:350);
 }
@@ -350,13 +407,18 @@ function showChoices(node){
   tray.appendChild(el('p','cap','How do you answer?'));
   var letters='ABCD';
   node.ask.forEach(function(c,i){
-    var r=c.req,locked=r&&(S.stats[r.stat]||0)<r.min;
+    var r=c.req,need=c.need?[].concat(c.need):[],miss=need.filter(function(id){return !has(id)});
+    var locked=(r&&(S.stats[r.stat]||0)<r.min)||miss.length>0;
     var b=el('button','card'+(locked?' locked':''));b.type='button';
     b.appendChild(el('div','ic',letters[i]));
     var tx=el('div','tx',c.t);
     var fx=c.fx||{};
-    if(locked){tx.appendChild(el('small','','Needs '+r.min+' '+NAMES[r.stat]+' · you have '+Math.max(0,S.stats[r.stat]||0)));b.setAttribute('aria-disabled','true')}
+    if(locked){
+      if(miss.length)tx.appendChild(el('small','','Needs '+miss.map(iName).join(' and ')+' · not in your pack'));
+      else tx.appendChild(el('small','','Needs '+r.min+' '+NAMES[r.stat]+' · you have '+Math.max(0,S.stats[r.stat]||0)));
+      b.setAttribute('aria-disabled','true')}
     else{
+      if(need.length)tx.appendChild(el('small','uses','Uses '+need.map(iName).join(' and ')));
       if(c.hint)tx.appendChild(el('small','',c.hint));
       if(fx.prov<0)tx.appendChild(el('small','cost','Costs '+(-fx.prov)+' provision'+(fx.prov<-1?'s':'')));
       b.addEventListener('click',function(){pick(c)});
@@ -397,7 +459,7 @@ function notify(at,body){
   try{
     var LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
     if(!LN)return;
-    LN.schedule({notifications:[{id:1,title:'Doran',body:body,schedule:{at:new Date(at)},sound:null}]});
+    LN.schedule({notifications:[{id:1,title:'Henry',body:body,schedule:{at:new Date(at)},sound:null}]});
   }catch(e){}
 }
 function fmtLeft(ms){
@@ -411,13 +473,13 @@ function showWait(node){
   var when=st.length?st[0].replace('DAY','Day')+' · '+(TIMES[st[1]]||''):'';
   if(CFG.realtime&&!S.wakeAt){
     S.wakeAt=nextClock(st[1]||'MORNING');save();
-    var f=sub((nx.say||[]).filter(function(m){return typeof m==='string'})[0]||'Doran has written to you.');
+    var f=sub((nx.say||[]).filter(function(m){return typeof m==='string'})[0]||'Henry has written to you.');
     notify(S.wakeAt,f);
   }
   var a=el('div','act');
   var ic=el('div','ic');ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+iconFor(node.act.v)+'</svg>';
   a.appendChild(ic);
-  var tx=el('div');tx.appendChild(el('h3','','Doran is '+node.act.v+'.'));
+  var tx=el('div');tx.appendChild(el('h3','','Henry is '+node.act.v+'.'));
   var p=el('p','','He will message again '+when+'.');tx.appendChild(p);
   a.appendChild(tx);tray.appendChild(a);
   if(CFG.realtime){
@@ -431,7 +493,7 @@ function showWait(node){
   if(CFG.skip){
     var b=el('button','skip','Skip ahead (testing)');b.type='button';b.addEventListener('click',skip);tray.appendChild(b);
   }
-  tray.appendChild(barNode('Doran can’t reply right now',false));
+  tray.appendChild(barNode('Henry can’t reply right now',false));
 }
 var bnT=null;
 function proceed(banner){
@@ -454,18 +516,21 @@ function showDead(){
   tray.innerHTML='';
   var D=N[S.node].death;
   tray.appendChild(el('p','cap',D.t));
-  if(S.cp){
+  if(S.cps.length){
     var r=el('button','card');r.type='button';r.appendChild(el('div','ic','↺'));
-    r.appendChild(el('div','tx','Try Day '+dayOfNode(S.cp.node)+' again'));
-    r.addEventListener('click',rewind);tray.appendChild(r);
+    r.appendChild(el('div','tx','Try Day '+dayOfNode(S.cps[S.cps.length-1].node)+' again'));
+    r.addEventListener('click',function(){rewind(S.cps.length-1)});tray.appendChild(r);
+    if(S.cps.length>1){var k=el('button','card');k.type='button';k.appendChild(el('div','ic','⚑'));k.appendChild(el('div','tx','Go back to an earlier day'));k.addEventListener('click',openCps);tray.appendChild(k)}
   }
   var n=el('button','card');n.type='button';n.appendChild(el('div','ic','↻'));n.appendChild(el('div','tx','Start the story over'));
   n.addEventListener('click',newStory);tray.appendChild(n);
 }
-function rewind(){
-  token++;var cp=S.cp;
-  S.stats=clone(cp.stats);S.flags=clone(cp.flags);S.choices=clone(cp.choices);S.log=S.log.slice(0,cp.logLen);
-  S.node=cp.node;S.cur=0;S.cpNode=null;S.eaten=null;S.phase='play';S.mealText='';
+function rewind(i){
+  token++;clearInterval(waitTimer);var cp=S.cps[i];
+  S.stats=clone(cp.stats);S.flags=clone(cp.flags);S.choices=clone(cp.choices);S.inv=clone(cp.inv||[]);S.log=S.log.slice(0,cp.logLen);
+  S.cps=S.cps.slice(0,i);
+  S.node=cp.node;S.cur=0;S.eaten=null;S.entered=null;S.wakeAt=null;S.phase='play';S.mealText='';
+  $('#sheet').hidden=true;$('#ending').hidden=true;titleEl.hidden=true;
   thread.innerHTML='';typingEl=null;S.log.forEach(function(e){renderEntry(e,true)});
   var last=S.log.filter(function(e){return e.k==='stamp'}).pop();S.day=last?last.day:1;
   hud();save();play();
@@ -493,17 +558,57 @@ function showEnding(){
 
 function openSheet(){
   var h=$('#sheetin');h.innerHTML='';
-  h.appendChild(el('h3','','Doran'));
+  h.appendChild(el('h3','','Henry'));
   function pips(n,max,cls){var p=el('div','pips '+cls);for(var i=0;i<max;i++){var x=el('i');if(i<n)x.className='on';p.appendChild(x)}return p}
   function row(label,node,val){var r=el('div','row');r.appendChild(el('span','',label));r.appendChild(node);r.appendChild(el('output','',String(val)));h.appendChild(r)}
   row('Day',pips(dayOf(),TOTAL,'st'),dayOf());
   row('Provisions',pips(S.stats.prov,10,''),S.stats.prov);
   row('Health',pips(Math.max(0,S.stats.health),10,'hp'),Math.max(0,S.stats.health));
   STATS.forEach(function(s){row(s[1],pips(Math.min(8,Math.max(0,S.stats[s[0]]||0)),8,'st'),Math.max(0,S.stats[s[0]]||0))});
-  h.appendChild(el('p','tip','Doran eats one provision every night. With none, he loses 2 health instead of recovering 1. At 0 health he dies.'));
+  h.appendChild(el('p','tip','Henry eats one provision every night. With none, he loses 2 health instead of recovering 1. At 0 health he dies.'));
   var c=el('button','close','Close');c.type='button';c.addEventListener('click',function(){$('#sheet').hidden=true});h.appendChild(c);
   $('#sheet').hidden=false;
 }
+function openPack(){
+  var h=$('#sheetin');h.innerHTML='';
+  h.appendChild(el('h3','','Henry’s pack'));
+  if(!S.inv.length)h.appendChild(el('p','tip','Nothing yet. Henry picks things up along the way, and some paths only open if he is carrying the right thing.'));
+  S.inv.forEach(function(id){
+    var it=window.ITEMS[id]||{n:id,k:'',d:''};
+    var row=el('div','pk');var ii=el('div','ii');ii.innerHTML=iSvg(id);row.appendChild(ii);
+    var t=el('div');var b=el('b','',it.n);b.appendChild(el('em','',it.k));t.appendChild(b);t.appendChild(el('span','',it.d));row.appendChild(t);h.appendChild(row);
+  });
+  if(S.inv.length)h.appendChild(el('p','tip','Choices that need an item stay locked until it is in the pack.'));
+  var c=el('button','close','Close');c.type='button';c.addEventListener('click',function(){$('#sheet').hidden=true});h.appendChild(c);
+  $('#sheet').hidden=false;
+}
+function cpLabel(cp){var p=(cp.stamp||'').split(' · ');return {t:(p[0]||'').replace('DAY','Day')+(p[1]?' · '+p[1].charAt(0)+p[1].slice(1).toLowerCase():''),s:p[2]||''}}
+function openCps(){
+  var h=$('#sheetin');h.innerHTML='';
+  h.appendChild(el('h3','','Checkpoints'));
+  h.appendChild(el('p','tip','Every morning is a checkpoint. Go back to one to make different choices. Everything after it is undone.'));
+  if(!S.cps.length)h.appendChild(el('p','tip','No checkpoints yet.'));
+  var box=el('div');h.appendChild(box);
+  S.cps.map(function(cp,i){return [cp,i]}).reverse().forEach(function(x){
+    var cp=x[0],i=x[1],L=cpLabel(cp),cur=(i===S.cps.length-1&&S.node===cp.node&&S.phase!=='dead');
+    var b=el('button','cpl'+(cur?' cur':''));b.type='button';
+    var t=el('div');t.appendChild(el('b','',L.t));t.appendChild(el('span','',L.s));b.appendChild(t);
+    b.appendChild(el('i','',cur?'You are here':'Go back'));
+    if(cur)b.disabled=true;
+    else b.addEventListener('click',function(){
+      var old=h.querySelector('.confirm');if(old)old.remove();
+      var cf=el('div','confirm');cf.appendChild(el('p','','Go back to '+L.t+'? Everything after it will be undone.'));
+      var bs=el('div','btns');var no=el('button','','Cancel');no.type='button';no.addEventListener('click',function(){cf.remove()});
+      var go=el('button','go','Go back');go.type='button';go.addEventListener('click',function(){rewind(i)});
+      bs.appendChild(no);bs.appendChild(go);cf.appendChild(bs);b.after(cf);cf.scrollIntoView({block:'nearest'});
+    });
+    box.appendChild(b);
+  });
+  var c=el('button','close','Close');c.type='button';c.addEventListener('click',function(){$('#sheet').hidden=true});h.appendChild(c);
+  $('#sheet').hidden=false;
+}
+$('#bbag').addEventListener('click',openPack);
+$('#daylab').addEventListener('click',openCps);
 $('#bprov').addEventListener('click',openSheet);
 $('#bhp').addEventListener('click',openSheet);
 $('#sheet').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
