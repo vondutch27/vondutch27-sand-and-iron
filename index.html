@@ -60,13 +60,53 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .itm .ii{flex:none;width:30px;height:30px;border-radius:11px;background:var(--blue);display:grid;place-items:center}
 .itm.lose{color:var(--dim)}.itm.lose .ii{background:#3a3a3f}
 .itm small{display:block;font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
-.ii svg,.pk .ii svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico *{vector-effect:non-scaling-stroke}
+.ii .ico{width:20px;height:20px;stroke-width:1.4}
+/* Pack page: monochrome line-icon grid */
+.pack{position:absolute;inset:0;z-index:55;background:#000;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.pk-top{display:flex;align-items:center;gap:14px;padding:calc(var(--top-pad) + 14px) 20px 10px}
+.pk-top h2{margin:0;font:400 28px/1.05 var(--serif);letter-spacing:-.01em}
+.pk-top p{margin:4px 0 0;font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.pk-scroll{overflow-y:auto;scrollbar-width:none;padding:0 0 28px}
+.pk-scroll::-webkit-scrollbar{display:none}
+.pk-hero{position:relative;height:190px;margin:0 0 8px;background:radial-gradient(ellipse 60% 70% at 50% 50%,#0b1e3a 0%,#061328 40%,#000 78%);overflow:hidden}
+.pk-hero img{position:absolute;left:50%;top:50%;height:118%;transform:translate(-50%,-50%);-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0 14px}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 6px 22px;text-align:center;color:#ececf0}
+.cell:nth-child(n+4){border-top:1px solid #2a2a2f}
+.cell:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:1px;background:#2a2a2f}
+.cell .ico{width:50px;height:50px}
+.cell span{font:500 11px/1.55 var(--sans);letter-spacing:.16em;text-transform:uppercase;max-width:12ch}
+.cell.gone{opacity:.38}
+.cell.unknown{color:#3e3e44;cursor:default}
+.cell.unknown .ico{stroke:#3e3e44}
+.cell.unknown .ico *{stroke-dasharray:2 3}
+@media (hover:hover){.cell:not(.unknown):hover{background:#0b0b0d}}
+.pk-note{margin:18px 26px 0;font:400 13px/1.5 var(--sans);color:var(--dim);text-align:center}
+/* Item card: object on a deep navy vignette with warm rim light */
+.itemview{position:absolute;inset:0;z-index:58;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--top-pad) + 24px) 28px 30px;text-align:center;
+  background:radial-gradient(ellipse 75% 55% at 50% 40%,#0c2140 0%,#071631 30%,#030a17 62%,#000 100%);animation:ivIn .45s ease}
+@keyframes ivIn{from{opacity:0}}
+.iv-art{position:relative;width:230px;height:230px;margin:0 0 26px;animation:ivPop .9s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes ivPop{from{opacity:0;transform:scale(.55) translateY(20px)}}
+.iv-art::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.22),transparent 70%);animation:breathe 4.5s ease-in-out infinite}
+.iv-art::after{content:"";position:absolute;left:22%;right:22%;bottom:-6px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent)}
+.iv-float{position:absolute;inset:0;animation:ivFloat 5s ease-in-out infinite}
+@keyframes ivFloat{50%{transform:translateY(-7px)}}
+.iv-float svg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(255,170,80,.45)) drop-shadow(0 6px 10px rgba(0,0,0,.8))}
+.iv-float svg *{vector-effect:non-scaling-stroke}
+.iv-float img{width:100%;height:100%;object-fit:contain}
+.iv-label{margin:0 0 8px;font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#d9b273}
+.iv-name{margin:0;font:500 34px/1.1 var(--serif);letter-spacing:-.01em}
+.iv-kind{margin:8px 0 0;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7f8aa0}
+.iv-desc{margin:16px auto 0;max-width:30ch;font:400 16px/1.5 var(--sans);color:#c9ced8}
+.iv-status{margin:10px 0 0;font:500 12px var(--sans);color:#7f8aa0}
+.iv-btn{margin:30px auto 0;padding:14px 30px;border-radius:26px;background:#fff;color:#0E0E10;font:600 15px var(--sans)}
+.gold{color:#d9b273;background:linear-gradient(100deg,transparent 35%,rgba(255,248,225,.95) 50%,transparent 65%) 0 0/250% 100% no-repeat,linear-gradient(180deg,#fbe9c3 0%,#e7c07a 42%,#b9853f 72%,#e2b86e 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:goldSheen 5.5s ease-in-out .8s infinite;background-position:130% 0,0 0}
+@media (prefers-reduced-motion:reduce){.itemview,.iv-art,.iv-art::before,.iv-float,.gold{animation:none}}
 .card .tx small.uses{color:#8fb0ff}
-.pk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.pk .ii{flex:none;width:40px;height:40px;border-radius:14px;background:#2a2a2e;display:grid;place-items:center}
-.pk b{display:block;font:500 15px var(--sans)}
-.pk span{display:block;margin-top:3px;font:400 13px/1.4 var(--sans);color:var(--dim)}
-.pk em{font:500 10.5px var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-left:6px}
 .cpl{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
 .cpl b{display:block;font:500 15px var(--sans)}
 .cpl span{display:block;margin-top:2px;font:400 13px var(--sans);color:var(--dim)}
@@ -268,6 +308,27 @@ ul.tp b{flex:none;width:52px;font:500 12px var(--sans);letter-spacing:.1em;color
     </div></div>
   </section>
 
+  <section class="pack" id="pack" hidden aria-label="Henry’s pack">
+    <header class="pk-top">
+      <button class="rbtn" id="pkclose" type="button" aria-label="Close pack"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <div><h2>Henry’s pack</h2><p id="pkcount"></p></div>
+    </header>
+    <div class="pk-scroll">
+      <div class="pk-hero"><picture><source srcset="assets/backpack.webp" type="image/webp"><img src="assets/backpack.jpg" alt=""></picture></div>
+      <div class="pk-grid" id="pkgrid"></div>
+      <p class="pk-note">Tap an item to look closer. Some answers stay locked until the right thing is in the pack.</p>
+    </div>
+  </section>
+  <section class="itemview" id="itemview" hidden role="dialog" aria-modal="true" aria-labelledby="ivname">
+    <div class="iv-art"><div class="iv-float" id="ivart"></div></div>
+    <p class="iv-label" id="ivlabel"></p>
+    <h2 class="iv-name gold" id="ivname"></h2>
+    <p class="iv-kind" id="ivkind"></p>
+    <p class="iv-desc" id="ivdesc"></p>
+    <p class="iv-status" id="ivstatus"></p>
+    <button class="iv-btn" id="ivbtn" type="button"></button>
+  </section>
+
   <div class="sheet" id="sheet" hidden><div class="in" id="sheetin"></div></div>
   <div class="banner" id="banner" role="status"><div class="orb"></div><div><b id="bn-who">HENRY</b><span id="bn-txt"></span></div></div>
 </div></div>
@@ -309,16 +370,14 @@ var ICON={
   walk:'<path d="M4 18h16M7 18l3-8 3 4 2-3 3 7"/>',
   clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
 };
-var IICON={
-  weapon:'<path d="M14.5 4H20v5.5L9 20.5 3.5 15z"/><path d="M6 13l5 5M4 20l2-2"/>',
-  tool:'<path d="M14 6a4 4 0 0 0 4.9 4.9L20 12l-8 8-4-4 8-8z"/><path d="M4 20l4-4"/>',
-  keepsake:'<path d="M12 3l3 5-3 13-3-13z"/><path d="M6 8h12"/>',
-  map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
-  food:ICON.wheat,
-  token:'<circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/>',
-  disguise:'<path d="M5 20c0-6 3-10 7-10s7 4 7 10"/><path d="M8 10a4 4 0 0 1 8 0"/>'
-};
-function iSvg(id){var it=window.ITEMS[id]||{k:'token'};return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(IICON[it.k]||IICON.token)+'</svg>'}
+function iSvg(id){var it=window.ITEMS[id]||{};return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">'+(it.i||'<circle cx="24" cy="24" r="14"/>')+'</svg>'}
+var UNKNOWN_ICON='<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M19.5 19.5a4.5 4.5 0 1 1 6.6 4c-1.4.8-2.1 1.8-2.1 3.3v.7M24 32.5v.4"/></svg>';
+function artSvg(id){
+  var it=window.ITEMS[id]||{};
+  if(it.img)return '<img src="'+it.img+'" alt="">';
+  var g='<defs><linearGradient id="bronze" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="46"><stop offset="0" stop-color="#fff3d6"/><stop offset=".35" stop-color="#f0c27a"/><stop offset=".7" stop-color="#b87a36"/><stop offset="1" stop-color="#6e4520"/></linearGradient></defs>';
+  return '<svg viewBox="0 0 48 48" aria-hidden="true">'+g+'<g stroke="#2a1606" stroke-width="7" opacity=".55" transform="translate(.6 1)">'+(it.i||'')+'</g><g stroke="url(#bronze)" stroke-width="3.4">'+(it.i||'')+'</g><g stroke="#fff8e6" stroke-width="1" opacity=".55" transform="translate(-.35 -.35)">'+(it.i||'')+'</g></svg>';
+}
 function iName(id){return (window.ITEMS[id]||{n:id}).n}
 function has(id){return S.inv.indexOf(id)>=0}
 function iconFor(v){
@@ -333,9 +392,9 @@ var S=null,token=0,wake=null;
 function nm(){return (S&&S.name)||'Voice'}
 function sub(t){return String(t).replace(/\{name\}/g,nm()).replace(/\bVoice\b/g,nm())}
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function fresh(){return {node:'d1a',cur:0,phase:'play',stats:{courage:0,mercy:0,cunning:0,heart:0,health:10,prov:2},flags:{},inv:[],cps:[],log:[],choices:[],eaten:null,mealText:'',day:1}}
+function fresh(){return {node:'d1a',cur:0,phase:'play',stats:{courage:0,mercy:0,cunning:0,heart:0,health:10,prov:2},flags:{},inv:[],seen:[],cps:[],log:[],choices:[],eaten:null,mealText:'',day:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{var r=localStorage.getItem(KEY);if(!r)return null;var o=JSON.parse(r);if(o&&o.node&&N[o.node]&&o.log){o.inv=o.inv||[];o.cps=o.cps||[];return o}}catch(e){}return null}
+function load(){try{var r=localStorage.getItem(KEY);if(!r)return null;var o=JSON.parse(r);if(o&&o.node&&N[o.node]&&o.log){o.inv=o.inv||[];o.cps=o.cps||[];o.seen=o.seen||o.inv.slice();return o}}catch(e){}return null}
 function pause(ms){return new Promise(function(r){
   if(reduce){setTimeout(r,120);return}
   wake=r;setTimeout(function(){if(wake===r){wake=null;r()}},ms)})}
@@ -395,7 +454,7 @@ function renderEntry(e,instant){
   }
   else{
     n=el('p','msg e'+pre);
-    if(e.k==='anwen'){n.appendChild(el('span','who','Anwen'))}
+    if(e.k==='anwen'){n.appendChild(el('span','who','Aurora'))}
     n.appendChild(document.createTextNode(e.t));
   }
   n.dataset.k=e.k;
@@ -410,7 +469,7 @@ var typingEl=null;
 function setTyping(on,who){
   if(typingEl){typingEl.remove();typingEl=null}
   if(on){typingEl=el('div','dots');typingEl.appendChild(el('i'));typingEl.appendChild(el('i'));typingEl.appendChild(el('i'));thread.appendChild(typingEl);
-    if(stick)toBottom();showBar((who==='anwen'?'Anwen':'Henry')+' is writing… tap the story to read faster',true)}
+    if(stick)toBottom();showBar((who==='anwen'?'Aurora':'Henry')+' is writing… tap the story to read faster',true)}
 }
 function showBar(txt,live){
   tray.innerHTML='';var b=el('div','bar');b.appendChild(el('div','orb'+(live?' live':'')));b.appendChild(el('span','',txt));tray.appendChild(b);
@@ -471,7 +530,8 @@ async function play(){
         var had=has(it.id);
         if((it.k==='get'&&had)||(it.k==='lose'&&!had)){S.cur++;save();continue}
         showBar('…',true);await pause(800);if(my!==token)return;
-        if(it.k==='get')S.inv.push(it.id);else S.inv.splice(S.inv.indexOf(it.id),1);
+        if(it.k==='get'){setTyping(false);showBar('Henry found something',false);await showItem(it.id,'new');if(my!==token)return;S.inv.push(it.id);if(S.seen.indexOf(it.id)<0)S.seen.push(it.id)}
+        else S.inv.splice(S.inv.indexOf(it.id),1);
         hud();
       }
       S.log.push(it);S.cur++;
@@ -646,7 +706,7 @@ function showDead(){
   n.addEventListener('click',newStory);tray.appendChild(n);
 }
 function rewind(i){
-  token++;clearInterval(waitTimer);var cp=S.cps[i];
+  token++;closeItem();$('#pack').hidden=true;clearInterval(waitTimer);var cp=S.cps[i];
   S.stats=clone(cp.stats);S.flags=clone(cp.flags);S.choices=clone(cp.choices);S.inv=clone(cp.inv||[]);S.log=S.log.slice(0,cp.logLen);
   S.cps=S.cps.slice(0,i);
   S.node=cp.node;S.cur=0;S.eaten=null;S.entered=null;S.wakeAt=null;S.phase='play';S.mealText='';
@@ -698,19 +758,41 @@ function openSheet(){
   var c=el('button','close','Close');c.type='button';c.addEventListener('click',function(){$('#sheet').hidden=true});h.appendChild(c);
   $('#sheet').hidden=false;
 }
-function openPack(){
-  var h=$('#sheetin');h.innerHTML='';
-  h.appendChild(el('h3','','Henry’s pack'));
-  if(!S.inv.length)h.appendChild(el('p','tip','Nothing yet. Henry picks things up along the way, and some paths only open if he is carrying the right thing.'));
-  S.inv.forEach(function(id){
-    var it=window.ITEMS[id]||{n:id,k:'',d:''};
-    var row=el('div','pk');var ii=el('div','ii');ii.innerHTML=iSvg(id);row.appendChild(ii);
-    var t=el('div');var b=el('b','',it.n);b.appendChild(el('em','',it.k));t.appendChild(b);t.appendChild(el('span','',it.d));row.appendChild(t);h.appendChild(row);
-  });
-  if(S.inv.length)h.appendChild(el('p','tip','Choices that need an item stay locked until it is in the pack.'));
-  var c=el('button','close','Close');c.type='button';c.addEventListener('click',function(){$('#sheet').hidden=true});h.appendChild(c);
-  $('#sheet').hidden=false;
+var ivDone=null;
+function showItem(id,mode){
+  var it=window.ITEMS[id]||{n:id,k:'',d:''},v=$('#itemview');
+  if(ivDone){var d=ivDone;ivDone=null;d()}
+  $('#ivart').innerHTML=artSvg(id);
+  $('#ivlabel').textContent=mode==='new'?'New item':it.k;
+  $('#ivname').textContent=it.n;
+  $('#ivkind').textContent=mode==='new'?it.k:'';$('#ivkind').hidden=mode!=='new';
+  $('#ivdesc').textContent=it.d;
+  var st=$('#ivstatus');st.hidden=mode==='new';
+  if(mode!=='new')st.textContent=has(id)?'In Henry’s pack':'No longer carried';
+  $('#ivbtn').textContent=mode==='new'?'Add to pack':'Back to pack';
+  v.hidden=false;v.style.animation='none';void v.offsetWidth;v.style.animation='';
+  ['.iv-art'].forEach(function(q){var a=v.querySelector(q);a.style.animation='none';void a.offsetWidth;a.style.animation=''});
+  setTimeout(function(){try{$('#ivbtn').focus({preventScroll:true})}catch(e){}},50);
+  return new Promise(function(res){ivDone=res});
 }
+function closeItem(){$('#itemview').hidden=true;if(ivDone){var d=ivDone;ivDone=null;d()}}
+$('#ivbtn').addEventListener('click',closeItem);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#itemview').hidden)closeItem()});
+function openPack(){
+  var g=$('#pkgrid');g.innerHTML='';
+  var ids=Object.keys(window.ITEMS),found=0;
+  ids.forEach(function(id){
+    var seen=S.seen.indexOf(id)>=0||has(id);if(seen)found++;
+    var it=window.ITEMS[id],b=el('button','cell'+(seen?(has(id)?'':' gone'):' unknown'));b.type='button';
+    b.innerHTML=seen?iSvg(id):UNKNOWN_ICON;
+    b.appendChild(el('span','',seen?it.n:'Not found yet'));
+    if(seen)b.addEventListener('click',function(){showItem(id,'view')});else b.disabled=true;
+    g.appendChild(b);
+  });
+  $('#pkcount').textContent=S.inv.length+' carried · '+found+' of '+ids.length+' found';
+  $('#pack').hidden=false;$('#pack .pk-scroll').scrollTop=0;
+}
+$('#pkclose').addEventListener('click',function(){$('#pack').hidden=true});
 function cpLabel(cp){var p=(cp.stamp||'').split(' · ');return {t:(p[0]||'').replace('DAY','Day')+(p[1]?' · '+p[1].charAt(0)+p[1].slice(1).toLowerCase():''),s:p[2]||''}}
 function openCps(){
   var h=$('#sheetin');h.innerHTML='';
@@ -754,7 +836,7 @@ function buildCta(){
 }
 function newStory(){
   try{var LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(LN&&CFG.realtime)LN.requestPermissions()}catch(e){}
-  token++;S=fresh();save();thread.innerHTML='';typingEl=null;stick=true;jump.hidden=true;
+  token++;closeItem();$('#pack').hidden=true;S=fresh();save();thread.innerHTML='';typingEl=null;stick=true;jump.hidden=true;
   $('#ending').hidden=true;$('#sheet').hidden=true;titleEl.hidden=true;hud();play();
 }
 function resume(){
@@ -768,7 +850,7 @@ function resume(){
   else if(S.phase==='dead')showDead();
   else play();
 }
-$('#back').addEventListener('click',function(){token++;if(typingEl){typingEl.remove();typingEl=null}buildCta();titleEl.hidden=false});
+$('#back').addEventListener('click',function(){token++;closeItem();$('#pack').hidden=true;if(typingEl){typingEl.remove();typingEl=null}buildCta();titleEl.hidden=false});
 
 S=load()||fresh();
 if(!S.log.length)S=fresh();
