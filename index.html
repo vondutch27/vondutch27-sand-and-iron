@@ -782,8 +782,10 @@ var FORMS={
   2:{n:'Fed and Forged',img:'assets/henry2.webp',d:'Ludus bread and Titus’s drills. There is muscle now where there were only bones.'},
   3:{n:'The Recruit',img:'assets/henry3.webp',d:'Scrap armour for the arena: a cracked shoulder plate, a dented greave, a borrowed belt. No blade yet.'},
   4:{n:'The Gladiator',img:'assets/henry4.webp',d:'A chipped sword and a patched shield from the arena tunnel. Both have seen worse days than this one.'},
-  5:{n:'The Champion',img:'assets/henry5.webp',d:'Gold from shoulder to sandal. The boy from the goat village, dressed for the songs.'}
+  5:{n:'The Champion',img:'assets/henry5.webp',d:'Gold from shoulder to sandal. The boy from the goat village, dressed for the songs.'},
+  6:{n:'The Free Man',img:'assets/henry6.webp',free:true,d:'Shackles left at the gate, the old armour with them. Only a road, a cloak and a name that is his own.'}
 };
+function stageLbl(n){return FORMS[n].free?'Free':'Stage '+n+' of 5'}
 function formFor(day){return day>=12?4:day>=11?3:day>=9?2:1}
 function curForm(){return S.form||formFor(S.day||1)}
 var RATIONS=[
@@ -807,7 +809,7 @@ function openSheet(){
   h.appendChild(el('h3','','Henry'));
   var c=el('div','hcard'),pt=el('div','hport'),im=el('img');im.src=F.img;im.alt='Henry, '+F.n;pt.appendChild(im);
   var zb=el('button');zb.type='button';zb.setAttribute('aria-label','View Henry');zb.addEventListener('click',function(){showForm(fm,'view')});pt.appendChild(zb);c.appendChild(pt);
-  var m=el('div','hmeta');m.appendChild(el('p','lbl','Stage '+fm+' of 5'));m.appendChild(el('h4','gold',F.n));m.appendChild(el('p','',F.d));
+  var m=el('div','hmeta');m.appendChild(el('p','lbl',stageLbl(fm)));m.appendChild(el('h4','gold',F.n));m.appendChild(el('p','',F.d));
   var stp=el('div','hsteps');for(var i=1;i<=5;i++){var x=el('i');if(i<=fm)x.className='on';stp.appendChild(x)}m.appendChild(stp);
   c.appendChild(m);h.appendChild(c);
   sheetRow(h,'Health',pips(hp,10,'hp'),hp);
@@ -820,9 +822,9 @@ function showForm(n,mode){
   if(ivDone){var d=ivDone;ivDone=null;d()}
   v.classList.add('portrait');
   $('#ivart').innerHTML='<img src="'+F.img+'" alt="">';
-  $('#ivlabel').textContent=mode==='new'?'Henry has changed':'Stage '+n+' of 5';
+  $('#ivlabel').textContent=mode==='new'?'Henry has changed':stageLbl(n);
   $('#ivname').textContent=F.n;
-  $('#ivkind').textContent='Stage '+n+' of 5';$('#ivkind').hidden=mode!=='new';
+  $('#ivkind').textContent=stageLbl(n);$('#ivkind').hidden=mode!=='new';
   $('#ivdesc').textContent=F.d;
   $('#ivstatus').hidden=true;
   $('#ivbtn').textContent=mode==='new'?'Continue':'Close';
