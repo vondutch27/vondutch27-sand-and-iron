@@ -46,6 +46,11 @@ D('d8n',{stamp:'DAY 8 · NIGHT · The House of Cicero',night:true,fxOnEnter:{pro
 
 /* ---------- DAY 9: spar ---------- */
 D('d9a',{cp:true,stamp:'DAY 9 · MORNING · The Sand Yard',say:[
+  'Voice. something strange happened at the water trough this morning',
+  'I saw a man in the water and I nearly said excuse me. it was me',
+  'nine days of ludus porridge, Portia’s stolen bread and Titus shouting. there’s meat on my arms now. my shoulders don’t look like coat hooks any more',
+  'Atticus wouldn’t know me. I barely know me',
+  FORM(2),
   'Titus put me in the ring with Brutus today. in front of everyone',
   F(function(s){return s.flags.borga==='deal'},'Brutus grinned and said “a show,” and tipped me a small bow'),
   F(function(s){return s.flags.borga==='enemy'},'Brutus cracked his knuckles. he hasn’t forgotten the trough'),
@@ -88,6 +93,10 @@ D('d11a',{cp:true,stamp:'DAY 11 · MORNING · The Sand Yard',say:[
   'rings flashing like fish scales. “Tomorrow, my little investments, you earn your keep.”',
   'he looked at me. “Thirty-one. The Magistrate asked for the champion and the one with teeth.”',
   'Brutus and me. for the opening of the games',
+  'after he left, a guard tipped a crate of old arena gear into the sand and Titus picked through it for me',
+  'a cracked leather shoulder plate. a greave with a dent the shape of someone’s bad day. a belt with too many holes. rags for my wrist',
+  'no blade. “Swords you get in the tunnel,” Titus said. “Not before. Men do stupid things with swords the night before.”',
+  FORM(3),
   'the arena is ten times bigger than the yard. the crowd will be ten thousand',
   'Titus handed me two things. a small bag of dried figs and a whetstone',
   '“Choose one,” he said. “One keeps you strong. One keeps you sharp.”'
@@ -104,6 +113,10 @@ D('d12a',{cp:true,stamp:'DAY 12 · MORNING · The Arena of Calder',say:[
   Y('The arena is loud. The walls shake with it.'),
   'Voice',
   'I’m in the tunnel',
+  'a guard just shoved a sword and a shield into my hands. the sword is chipped. the shield has been patched with nails and someone else’s hope',
+  F(function(s){return s.flags.weapon&&s.flags.weapon!=='sword'},'I didn’t train with these. the guard said the crowd wants sword and shield today and the crowd gets what it wants'),
+  'somebody carried these out before me. I’m trying not to think about where he is now',
+  FORM(4),
   'I can hear the crowd. it sounds like the sea if the sea wanted me dead',
   'they just called my number. 31. then the other one. Brutus',
   F(pell,'Felix is behind me with a bucket of water and a face like a ghost. he says he’ll cheer so loud the gods will think there are three of me'),
