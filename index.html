@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .confirm button.go{background:#fff;color:#0E0E10}
 
 /* Thread */
-.thread{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 20px;display:flex;flex-direction:column;min-height:0;
+.thread{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 28px;display:flex;flex-direction:column;min-height:0;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 36px);mask-image:linear-gradient(to bottom,transparent 0,#000 36px);scrollbar-width:none}
 .thread::-webkit-scrollbar{display:none}
 .thread>:first-child{margin-top:auto}
@@ -426,6 +426,7 @@ function pause(ms){return new Promise(function(r){
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 var thread=$('#thread'),tray=$('#tray'),jump=$('#jump'),stick=true;
 function toBottom(){thread.scrollTop=thread.scrollHeight}
+function settle(){stick=true;jump.hidden=true;toBottom();requestAnimationFrame(toBottom);[120,450,1000].forEach(function(t){setTimeout(function(){if(stick)toBottom()},t)})}
 function follow(){if(stick){toBottom();jump.hidden=true}else{jump.style.bottom=(tray.offsetHeight+12)+'px';jump.hidden=false}}
 thread.addEventListener('scroll',function(){stick=thread.scrollHeight-thread.scrollTop-thread.clientHeight<40;if(stick)jump.hidden=true},{passive:true});
 jump.addEventListener('click',function(){stick=true;toBottom();jump.hidden=true});
@@ -711,6 +712,7 @@ function showWait(node){
     var b=el('button','skip','Skip ahead (testing)');b.type='button';b.addEventListener('click',skip);tray.appendChild(b);
   }
   tray.appendChild(barNode(mood(),false));
+  settle();
 }
 var bnT=null;
 function proceed(banner){
@@ -741,6 +743,7 @@ function showDead(){
   }
   var n=el('button','card');n.type='button';n.appendChild(el('div','ic','↻'));n.appendChild(el('div','tx','Start the story over'));
   n.addEventListener('click',newStory);tray.appendChild(n);
+  settle();
 }
 function rewind(i){
   token++;closeItem();$('#pack').hidden=true;clearInterval(waitTimer);var cp=S.cps[i];
@@ -757,6 +760,7 @@ function showEndBtn(){
   tray.appendChild(el('p','cap','The story ends'));
   var a=el('button','card');a.type='button';a.appendChild(el('div','ic','★'));a.appendChild(el('div','tx','See how it ended'));a.addEventListener('click',showEnding);tray.appendChild(a);
   var b=el('button','card');b.type='button';b.appendChild(el('div','ic','↻'));b.appendChild(el('div','tx','Play again'));b.addEventListener('click',newStory);tray.appendChild(b);
+  settle();
 }
 function showEnding(){
   var E=N[S.node].end,mid=$('#endmid'),cta=$('#endcta');
