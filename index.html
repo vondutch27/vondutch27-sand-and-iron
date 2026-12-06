@@ -282,7 +282,7 @@ ul.tp b{flex:none;width:52px;font:500 12px var(--sans);letter-spacing:.1em;color
 .medal{left:780px;top:1280px;width:210px;height:210px;border-radius:50%;overflow:hidden;mix-blend-mode:screen}
 .medal i{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,225,160,.55) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:sheen 8s ease-in-out 5s infinite}
 @keyframes breathe{50%{opacity:.5}}
-.cv-tap{position:absolute;left:0;right:0;bottom:var(--tapb,34px);text-align:center;font:500 15px/1 var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#f6e3bb;text-shadow:0 0 14px rgba(255,170,80,.6),0 2px 6px rgba(0,0,0,.8);opacity:0;transition:opacity 1s ease 1.4s}
+.cv-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:14px 26px 14px 31px;white-space:nowrap;border-radius:30px;background:rgba(18,9,3,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(246,227,187,.35);box-shadow:0 6px 24px rgba(0,0,0,.45),inset 0 0 18px rgba(255,170,80,.12);text-align:center;font:500 16px/1 var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#f6e3bb;text-shadow:0 0 14px rgba(255,170,80,.6),0 2px 6px rgba(0,0,0,.8);opacity:0;transition:opacity 1s ease 1.4s}
 .cover.ready .cv-tap{opacity:1;animation:tapPulse 2.8s ease-in-out 2.4s infinite}
 @keyframes tapPulse{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.cover *,.cover.ready .cv-tap{animation:none!important}.cv-art{transition:none}.blade i,.glint{display:none}}
@@ -937,9 +937,9 @@ S=load()||fresh();
 if(!S.log.length)S=fresh();
 hud();buildCta();
 var cover=$('#cover');
-function fitCover(){var W=cover.clientWidth,H=cover.clientHeight,R=64,s=Math.max(W/1024,Math.min((H-R)/1536,W/988)),ph=1536*s,ty=Math.max(0,(H-R-ph)/2);
+function fitCover(){var W=cover.clientWidth,H=cover.clientHeight,R=0,s=Math.max(W/1024,Math.min(H/1536,W/988)),ph=1536*s,ty=Math.max(0,(H-R-ph)/2);
   cover.style.setProperty('--s',s);cover.style.setProperty('--ty',ty+'px');
-  cover.style.setProperty('--tapb',Math.max(14,Math.round((H-ty-ph)/2-8))+'px')}
+}
 fitCover();window.addEventListener('resize',fitCover);
 if(window.ResizeObserver)new ResizeObserver(fitCover).observe(cover);
 var cimg=cover.querySelector('img');
