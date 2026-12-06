@@ -1,6 +1,6 @@
 {
-  "name": "Road to the Colosseum",
-  "short_name": "Colosseum",
+  "name": "The Last Gladiator",
+  "short_name": "Gladiator",
   "description": "A story told in messages over thirty days.",
   "start_url": "./",
   "scope": "./",
