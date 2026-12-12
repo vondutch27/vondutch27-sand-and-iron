@@ -12,9 +12,7 @@
 <meta name="application-name" content="Last Gladiator">
 <link rel="preload" as="image" href="assets/cover.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/ring.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* Layout concept: a dark, quiet phone screen. Large serif speech fades upward as new lines arrive;
    rounded cards for choices and an orb bar at the bottom, following the reference. */
@@ -668,9 +666,17 @@ function notify(at,body){
   try{
     var LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
     if(!LN)return;
-    LN.schedule({notifications:[{id:1,title:'Henry',body:body,schedule:{at:new Date(at)},sound:null}]});
+    LN.requestPermissions().then(function(r){
+      if(r&&r.display==='granted')return LN.cancel({notifications:[{id:1}]}).catch(function(){}).then(function(){
+        return LN.schedule({notifications:[{id:1,title:'Henry',body:body,schedule:{at:new Date(at),allowWhileIdle:true}}]})});
+    }).catch(function(){});
   }catch(e){}
 }
+function unnotify(){
+  try{var LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+    if(LN)LN.cancel({notifications:[{id:1}]}).catch(function(){})}catch(e){}
+}
+var skipT=null;
 function fmtLeft(ms){
   var m=Math.max(0,Math.ceil(ms/60000)),h=Math.floor(m/60);
   return h>0?h+' h '+(m%60)+' min':m+' min';
@@ -699,7 +705,15 @@ function showWait(node){
     };
     upd();waitTimer=setInterval(upd,15000);
   }
-  if(CFG.skip){
+  clearTimeout(skipT);
+  if(CFG.skipAfter){
+    // "Continue now" appears once the player has waited CFG.skipAfter ms (kept across app restarts)
+    if(!S.waitFrom){S.waitFrom=Date.now();save()}
+    var c=el('button','skip','Continue now');c.type='button';c.addEventListener('click',skip);
+    var lag=S.waitFrom+CFG.skipAfter-Date.now();
+    if(lag>0){c.hidden=true;skipT=setTimeout(function(){c.hidden=false;settle()},lag)}
+    tray.appendChild(c);
+  }else if(CFG.skip){
     var b=el('button','skip','Skip ahead (testing)');b.type='button';b.addEventListener('click',skip);tray.appendChild(b);
   }
   tray.appendChild(barNode(mood(),false));
@@ -715,11 +729,15 @@ function proceed(banner){
     $('#bn-txt').textContent=first;$('#banner').classList.add('show');
     clearTimeout(bnT);bnT=setTimeout(function(){$('#banner').classList.remove('show')},2600);
   }
-  S.wakeAt=null;S.node=node.next;S.cur=0;S.phase='play';save();
+  clearTimeout(skipT);unnotify();
+  S.wakeAt=null;S.waitFrom=null;S.node=node.next;S.cur=0;S.phase='play';save();
   showBar('…',true);
   setTimeout(play,reduce?0:(banner?1100:300));
 }
 function skip(){proceed(true)}
+// Coming back to the app after Henry's reply time: carry on straight away
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&S.phase==='wait'&&CFG.realtime&&S.wakeAt&&Date.now()>=S.wakeAt)proceed(false)});
 
 function dayOfNode(id){var n=N[id];var m=n&&n.stamp&&/DAY (\d+)/.exec(n.stamp);return m?m[1]:'?'}
 function showDead(){
@@ -740,7 +758,7 @@ function rewind(i){
   token++;closeItem();$('#pack').hidden=true;clearInterval(waitTimer);var cp=S.cps[i];
   S.stats=clone(cp.stats);S.flags=clone(cp.flags);S.choices=clone(cp.choices);S.inv=clone(cp.inv||[]);S.form=cp.form||formFor(cp.day||1);S.log=S.log.slice(0,cp.logLen);
   S.cps=S.cps.slice(0,i);
-  S.node=cp.node;S.cur=0;S.eaten=null;S.entered=null;S.wakeAt=null;S.phase='play';S.mealText='';
+  clearTimeout(skipT);unnotify();S.node=cp.node;S.cur=0;S.eaten=null;S.entered=null;S.wakeAt=null;S.waitFrom=null;S.phase='play';S.mealText='';
   $('#sheet').hidden=true;$('#ending').hidden=true;titleEl.hidden=true;
   thread.innerHTML='';typingEl=null;S.log.forEach(function(e){renderEntry(e,true)});
   var last=S.log.filter(function(e){return e.k==='stamp'}).pop();S.day=last?last.day:1;
@@ -907,7 +925,7 @@ function buildCta(){
 }
 function newStory(){
   try{var LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(LN&&CFG.realtime)LN.requestPermissions()}catch(e){}
-  token++;closeItem();$('#pack').hidden=true;S=fresh();save();thread.innerHTML='';typingEl=null;stick=true;jump.hidden=true;
+  unnotify();clearTimeout(skipT);token++;closeItem();$('#pack').hidden=true;S=fresh();save();thread.innerHTML='';typingEl=null;stick=true;jump.hidden=true;
   $('#ending').hidden=true;$('#sheet').hidden=true;titleEl.hidden=true;hud();play();
 }
 function resume(){

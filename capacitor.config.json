@@ -1,0 +1,25 @@
+{
+  "appId": "com.vondutch27.lastgladiator",
+  "appName": "The Last Gladiator",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2a1a10",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#2a1a10",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true
+    },
+    "LocalNotifications": {
+      "iconColor": "#c9a24a"
+    }
+  }
+}
